@@ -60,8 +60,9 @@ The old per-version branches and tags are preserved as `archive/branch/*` and `a
   * docs: nothing
 * `upstream-check.yml`: daily, rebuilds and publishes images whose sources have changed (`scripts/outdated-images.sh`):
   the base image (`org.opencontainers.image.base.digest` label set by `build.sh`), for legacy images
-  the Sury PHP package (`hr.maidea.php-package` label), or pending package updates in the published image
-  (`apt-get -s upgrade`; the Dockerfiles' upgrade step re-runs on each day's build via `BUILD_DATE`).
+  the Sury PHP package (`hr.maidea.php-package` label), pending package updates in the published image
+  (`apt-get -s upgrade`; the Dockerfiles' upgrade step re-runs on each day's build via `BUILD_DATE`), or a Composer
+  older than the latest release of its line (2.2 LTS or 2.x, from getcomposer.org/versions).
 * CI builds reuse layers from the GitHub Actions cache (`BUILD_CACHE=gha`, one cache per image), so unchanged layers are not rebuilt.
 * Requires the repository secret `DOCKERHUB_TOKEN` (Docker Hub access token, read & write) and the variable `DOCKERHUB_USERNAME`.
 
