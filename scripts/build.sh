@@ -71,7 +71,8 @@ for id in "${IDS[@]}"; do
 
     args=(--platform "$PLATFORM" --load)
     if [ "${BUILD_CACHE:-}" = gha ]; then
-        args+=(--cache-from "type=gha,scope=$id" --cache-to "type=gha,scope=$id,mode=max")
+        # A failed cache export (e.g. the cache service returning 503) must not fail the build
+        args+=(--cache-from "type=gha,scope=$id" --cache-to "type=gha,scope=$id,mode=max,ignore-error=true")
     fi
     # Files used by all images; the legacy Dockerfiles COPY --from=shared
     args+=(--build-context shared=shared)
